@@ -1,0 +1,12 @@
+{% extends 'learning_logs/base.html'%}
+{% load django_bootstrap5 %}
+{% block page_header %}
+<p>修改主题</p>
+{% endblock page_header %}
+{% block content %}
+<form action="{% url 'learning_logs:edit_topic' topic.id %}" method="POST">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button button_type="submit" content="修改" %}
+</form>
+{% endblock content %}

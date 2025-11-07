@@ -1,0 +1,20 @@
+{% extends 'learning_logs/base.html' %}
+{% block page_header%}
+    <h1>主题</h1>
+{% endblock page_header%}
+{% block content %}
+
+<ul class="list-group border-bottom pd-2 mb-4">
+    {% for topic in topics %}
+        <li class="list-group-item border-0">
+            <a href='./{{topic.id}}'>{{topic}}</a>
+            <a href="{% url 'learning_logs:edit_topic' topic.id %}">编辑</a>
+            <a href="{% url 'learning_logs:delete_topic' topic.id %}">删除</a>
+            <p></p>
+        </li>
+    {% empty %}
+    <li class="list-group-item border-0">没有主题</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'learning_logs:new_topic' %}">添加主题</a>
+{% endblock content %}

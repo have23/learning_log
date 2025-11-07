@@ -1,0 +1,25 @@
+{% extends 'learning_logs/base.html'%} {% block page_header %}
+<h1>{{topic}}</h1>
+{% endblock page_header %}
+{% block content %}
+  <p><a href="{% url 'learning_logs:new_entry' topic.id %}">添加新内容</a></p>
+  {% for entry in entries %}
+  <div class="card">
+    <h5 class="card-header">{{ entry.date_added|date:'M d,Y H:i' }}</h5>
+    <div class="card-body">
+      <h5 class="card-title"></h5>
+      <p class="card-text">{{ entry.text|linebreaks }}</p>
+      <a href="{% url 'learning_logs:edit_entry' entry.id %}">编辑</a>
+      <a href="{% url 'learning_logs:delete_entry' entry.id %}">删除</a>
+    </div>
+  </div>
+  {% empty %}
+  <div class="card">
+    <h5 class="card-header"></h5>
+    <div class="card-body">
+      <h5 class="card-title"></h5>
+      <p class="card-text">没有内容</p>
+    </div>
+  </div>
+  {% endfor %}
+{% endblock content %}
